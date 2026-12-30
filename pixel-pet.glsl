@@ -36,8 +36,8 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     // Glide from the previous cursor position to the current one, then stop
     float t = clamp((iTime - iTimeCursorChange) / STEP_T, 0.0, 1.0);
     float delta = (iCurrentCursor.x - iPreviousCursor.x) * GAIN;
-    float dist = iCurrentCursor.x * GAIN
-               - clamp(delta, -MAX_STEP, MAX_STEP) * (1.0 - t);
+    float dist = iCurrentCursor.x * GAIN - clamp(delta, -MAX_STEP, MAX_STEP) * (1.0 - t);
+    //float dist = iTime * 140.0;
     float progress = mod(dist, runway);
     bool returning = mod(floor(dist / runway), 2.0) == 1.0;
 
@@ -52,6 +52,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     // One full stride per cursor move; the same resting pose in between
     bool moving = t < 0.5 && iCurrentCursor.x != iPreviousCursor.x;
     int stride = moving ? 1 : 0;
+    //int stride = int(mod(floor(dist / 18.0), 2.0));   // new pose every 18 px
     int frame1 = stride;
     int frame2 = 1 - stride;
 
